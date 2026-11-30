@@ -1,0 +1,92 @@
+name: Build Native jniLibs (with libsrt)
+
+on:
+  workflow_dispatch:
+    inputs:
+      archs:
+        description: '要编译的架构（填 all 编译 64+32 位，填 arm64 仅编译 64 位以节省一半时间）'
+        required: true
+        default: 'all'
+        type: choice
+        options:
+          - all
+          - arm64
+
+jobs:
+  build-so:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            build-essential cmake ninja-build meson pkg-config \
+            python3 python3-pip python3-setuptools unzip wget curl git \
+            autoconf automake libtool yasm nasm dos2unix binutils \
+            openjdk-17-jdk-headless
+
+      - name: Normalize line endings & permissions
+        working-directory: buildscripts
+        run: |
+          # 自动将 Windows 编辑可能带入的 CRLF 转为 LF，避免脚本执行报 $'\r': command not found
+          find . -name "*.sh" -exec dos2unix {} +
+          chmod +x *.sh include/*.sh scripts/*.sh
+
+      - name: Download SDK, NDK and upstream dependencies
+        working-directory: buildscripts
+        run: |
+          ./download.sh
+          rm -rf deps/srt
+          git clone --depth 1 --branch v1.5.4 https://github.com/Haivision/srt.git deps/srt
+
+      - name: Build native libraries (.so only)
+        working-directory: buildscripts
+        run: |
+          ./buildall.sh --arch arm64 --nocompile
+          if [ "${{ inputs.archs }}" = "all" ]; then
+            ./buildall.sh --arch armv7l --nocompile
+          fi
+
+      - name: Ensure libc++_shared.so is bundled in jniLibs
+        working-directory: buildscripts
+        run: |
+          # libsrt 依赖 C++ 运行库，确保从编译所用的 NDK 中把对应架构的 libc++_shared.so 拷入 jniLibs
+          mkdir -p ../app/src/main/jniLibs/arm64-v8a
+          libc_arm64=$(find sdk/ -name "libc++_shared.so" | grep "aarch64-linux-android" | head -n 1)
+          if [ -n "$libc_arm64" ]; then
+            cp -f "$libc_arm64" ../app/src/main/jniLibs/arm64-v8a/
+          fi
+
+          if [ "${{ inputs.archs }}" = "all" ]; then
+            mkdir -p ../app/src/main/jniLibs/armeabi-v7a
+            libc_arm32=$(find sdk/ -name "libc++_shared.so" | grep "arm-linux-androideabi" | head -n 1)
+            if [ -n "$libc_arm32" ]; then
+              cp -f "$libc_arm32" ../app/src/main/jniLibs/armeabi-v7a/
+            fi
+          fi
+
+      - name: Verify libsrt is linked and inspect jniLibs
+        run: |
+          echo "=== Generated .so files ==="
+          ls -lhR app/src/main/jniLibs/
+
+          echo "=== Checking SRT symbols in libavformat.so ==="
+          readelf -Ws app/src/main/jniLibs/arm64-v8a/libavformat.so | grep -E "ff_libsrt_protocol|srt_startup"
+
+          echo "=== Checking NEEDED dynamic libraries for libavformat.so ==="
+          readelf -d app/src/main/jniLibs/arm64-v8a/libavformat.so | grep NEEDED
+
+      - name: Upload jniLibs artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: mpv-jnilibs-with-srt
+          path: app/src/main/jniLibs/
+          if-no-files-found: error
+          retention-days: 30

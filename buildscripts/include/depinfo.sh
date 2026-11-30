@@ -23,9 +23,10 @@ v_curl=8.23.0
 ## Dependency tree
 
 dep_mbedtls=()
+dep_srt=(mbedtls)
 dep_dav1d=()
 dep_libxml2=()
-dep_ffmpeg=(mbedtls dav1d libxml2)
+dep_ffmpeg=(mbedtls srt dav1d libxml2)
 dep_freetype2=()
 dep_fontconfig=(libxml2 freetype2)
 dep_fribidi=()
