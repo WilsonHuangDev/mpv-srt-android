@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       archs:
-        description: '要编译的架构（填 all 编译 64+32 位，填 arm64 仅编译 64 位以节省一半时间）'
+        description: '要编译的架构（all 编译 64+32 位，arm64 仅编译 64 位）'
         required: true
         default: 'all'
         type: choice
@@ -35,7 +35,6 @@ jobs:
       - name: Normalize line endings & permissions
         working-directory: buildscripts
         run: |
-          # 自动将 Windows 编辑可能带入的 CRLF 转为 LF，避免脚本执行报 $'\r': command not found
           find . -name "*.sh" -exec dos2unix {} +
           chmod +x *.sh include/*.sh scripts/*.sh
 
@@ -43,38 +42,44 @@ jobs:
         working-directory: buildscripts
         run: |
           ./download.sh
-          rm -rf deps/srt
-          git clone --depth 1 --branch v1.5.4 https://github.com/Haivision/srt.git deps/srt
-
-      - name: Build native libraries (.so only)
-        working-directory: buildscripts
-        run: |
-          ./buildall.sh --arch arm64 --nocompile
-          if [ "${{ inputs.archs }}" = "all" ]; then
-            ./buildall.sh --arch armv7l --nocompile
+          # 双重保险：如果 download-deps.sh 未拉取 deps/srt，这里自动补拉
+          if [ ! -d deps/srt ]; then
+            git clone --depth 1 --branch v1.5.4 https://github.com/Haivision/srt.git deps/srt
           fi
 
-      - name: Ensure libc++_shared.so is bundled in jniLibs
+      - name: Build native libraries (target mpv)
         working-directory: buildscripts
         run: |
-          # libsrt 依赖 C++ 运行库，确保从编译所用的 NDK 中把对应架构的 libc++_shared.so 拷入 jniLibs
+          # 指定目标为 mpv：会自动编译 mbedtls -> srt -> ffmpeg -> ... -> libmpv.so，而不跑外层 APK 打包
+          ./buildall.sh --arch arm64 mpv
+          if [ "${{ inputs.archs }}" = "all" ]; then
+            ./buildall.sh --arch armv7l mpv
+          fi
+
+      - name: Collect .so files into app/src/main/jniLibs
+        working-directory: buildscripts
+        run: |
+          # 1. 收集 arm64-v8a 的所有 .so（来自 prefix/arm64/lib 以及 NDK 的 libc++_shared.so）
           mkdir -p ../app/src/main/jniLibs/arm64-v8a
+          cp -fv prefix/arm64/lib/*.so ../app/src/main/jniLibs/arm64-v8a/
           libc_arm64=$(find sdk/ -name "libc++_shared.so" | grep "aarch64-linux-android" | head -n 1)
           if [ -n "$libc_arm64" ]; then
-            cp -f "$libc_arm64" ../app/src/main/jniLibs/arm64-v8a/
+            cp -fv "$libc_arm64" ../app/src/main/jniLibs/arm64-v8a/
           fi
 
+          # 2. 若选择了 all，收集 armeabi-v7a 的所有 .so
           if [ "${{ inputs.archs }}" = "all" ]; then
             mkdir -p ../app/src/main/jniLibs/armeabi-v7a
+            cp -fv prefix/armv7l/lib/*.so ../app/src/main/jniLibs/armeabi-v7a/
             libc_arm32=$(find sdk/ -name "libc++_shared.so" | grep "arm-linux-androideabi" | head -n 1)
             if [ -n "$libc_arm32" ]; then
-              cp -f "$libc_arm32" ../app/src/main/jniLibs/armeabi-v7a/
+              cp -fv "$libc_arm32" ../app/src/main/jniLibs/armeabi-v7a/
             fi
           fi
 
       - name: Verify libsrt is linked and inspect jniLibs
         run: |
-          echo "=== Generated .so files ==="
+          echo "=== Generated .so files in jniLibs ==="
           ls -lhR app/src/main/jniLibs/
 
           echo "=== Checking SRT symbols in libavformat.so ==="

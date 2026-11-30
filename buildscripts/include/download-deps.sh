@@ -14,6 +14,11 @@ if [ ! -d mbedtls ]; then
 		tar -xj -C mbedtls --strip-components=1
 fi
 
+# srt
+if [ ! -d srt ]; then
+	git clone --depth 1 --branch v$v_srt https://github.com/Haivision/srt.git srt
+fi
+
 # dav1d
 [ ! -d dav1d ] && git clone https://github.com/videolan/dav1d
 

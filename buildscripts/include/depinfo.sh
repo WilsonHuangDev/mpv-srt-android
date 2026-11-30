@@ -15,6 +15,7 @@ v_harfbuzz=15.2.0
 v_fribidi=1.0.18
 v_freetype=2.15.0
 v_mbedtls=3.6.8
+v_srt=1.5.4
 v_libxml2=2.15.4
 v_fontconfig=2.18.4
 v_curl=8.23.0
