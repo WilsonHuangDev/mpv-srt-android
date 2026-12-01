@@ -14,6 +14,11 @@ jobs:
           java-version: '17'
           distribution: temurin
 
+      - name: Normalize line endings & permissions
+        run: |
+          find buildscripts -name "*.sh" -exec dos2unix {} +
+          chmod +x buildscripts/*.sh buildscripts/include/*.sh buildscripts/scripts/*.sh
+
       - name: Export env vars
         run: buildscripts/include/ci.sh export >>$GITHUB_ENV
 
@@ -26,7 +31,7 @@ jobs:
       - name: Install packages
         run: |
           sudo apt-get update
-          sudo apt-get install autoconf pkgconf libtool ninja-build python3-pip gperf nasm
+          sudo apt-get install autoconf pkgconf libtool ninja-build python3-pip gperf nasm dos2unix
           sudo pip3 install meson
 
       - name: Download or build deps

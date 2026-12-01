@@ -6,11 +6,11 @@ on:
       archs:
         description: '要编译的架构（all 编译 64+32 位，arm64 仅编译 64 位）'
         required: true
-        default: 'all'
+        default: 'arm64'
         type: choice
         options:
-          - all
           - arm64
+          - all
 
 jobs:
   build-so:
@@ -27,9 +27,9 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y \
-            build-essential cmake ninja-build meson pkg-config \
+            build-essential cmake ninja-build meson pkgconf \
             python3 python3-pip python3-setuptools unzip wget curl git \
-            autoconf automake libtool yasm nasm dos2unix binutils \
+            autoconf automake libtool yasm nasm gperf dos2unix binutils \
             openjdk-17-jdk-headless
 
       - name: Normalize line endings & permissions
@@ -42,56 +42,42 @@ jobs:
         working-directory: buildscripts
         run: |
           ./download.sh
-          # 双重保险：如果 download-deps.sh 未拉取 deps/srt，这里自动补拉
-          if [ ! -d deps/srt ]; then
-            git clone --depth 1 --branch v1.5.4 https://github.com/Haivision/srt.git deps/srt
-          fi
 
-      - name: Build native libraries (target mpv)
+      - name: Build mpv & FFmpeg (with libsrt)
         working-directory: buildscripts
         run: |
-          # 指定目标为 mpv：会自动编译 mbedtls -> srt -> ffmpeg -> ... -> libmpv.so，而不跑外层 APK 打包
           ./buildall.sh --arch arm64 mpv
           if [ "${{ inputs.archs }}" = "all" ]; then
             ./buildall.sh --arch armv7l mpv
           fi
 
-      - name: Collect .so files into app/src/main/jniLibs
+      - name: Build JNI bridge (libplayer.so) & collect all .so into app/src/main/libs
         working-directory: buildscripts
         run: |
-          # 1. 收集 arm64-v8a 的所有 .so（来自 prefix/arm64/lib 以及 NDK 的 libc++_shared.so）
-          mkdir -p ../app/src/main/jniLibs/arm64-v8a
-          cp -fv prefix/arm64/lib/*.so ../app/src/main/jniLibs/arm64-v8a/
-          libc_arm64=$(find sdk/ -name "libc++_shared.so" | grep "aarch64-linux-android" | head -n 1)
-          if [ -n "$libc_arm64" ]; then
-            cp -fv "$libc_arm64" ../app/src/main/jniLibs/arm64-v8a/
+          . ./include/depinfo.sh
+          prefix64="$(realpath prefix/arm64)"
+          prefix32=""
+          if [ "${{ inputs.archs }}" = "all" ] && [ -f prefix/armv7l/lib/libmpv.so ]; then
+            prefix32="$(realpath prefix/armv7l)"
           fi
 
-          # 2. 若选择了 all，收集 armeabi-v7a 的所有 .so
-          if [ "${{ inputs.archs }}" = "all" ]; then
-            mkdir -p ../app/src/main/jniLibs/armeabi-v7a
-            cp -fv prefix/armv7l/lib/*.so ../app/src/main/jniLibs/armeabi-v7a/
-            libc_arm32=$(find sdk/ -name "libc++_shared.so" | grep "arm-linux-androideabi" | head -n 1)
-            if [ -n "$libc_arm32" ]; then
-              cp -fv "$libc_arm32" ../app/src/main/jniLibs/armeabi-v7a/
-            fi
-          fi
+          # 调用仓库原生 ndk-build：自动编译 libplayer.so 并把 libmpv.so / libav*.so / libc++_shared.so 全部归集到 app/src/main/libs/
+          PREFIX64="$prefix64" PREFIX32="$prefix32" \
+            "$PWD/sdk/android-ndk-${v_ndk}/ndk-build" -C ../app/src/main -j$(nproc)
 
-      - name: Verify libsrt is linked and inspect jniLibs
+      - name: Verify libsrt & libplayer.so in output
         run: |
-          echo "=== Generated .so files in jniLibs ==="
-          ls -lhR app/src/main/jniLibs/
+          echo "=== Generated .so files ==="
+          ls -lhR app/src/main/libs/
 
-          echo "=== Checking SRT symbols in libavformat.so ==="
-          readelf -Ws app/src/main/jniLibs/arm64-v8a/libavformat.so | grep -E "ff_libsrt_protocol|srt_startup"
+          test -f app/src/main/libs/arm64-v8a/libplayer.so
+          test -f app/src/main/libs/arm64-v8a/libc++_shared.so
+          readelf -Ws app/src/main/libs/arm64-v8a/libavformat.so | grep -E "ff_libsrt_protocol|srt_startup"
 
-          echo "=== Checking NEEDED dynamic libraries for libavformat.so ==="
-          readelf -d app/src/main/jniLibs/arm64-v8a/libavformat.so | grep NEEDED
-
-      - name: Upload jniLibs artifact
+      - name: Upload native libs artifact
         uses: actions/upload-artifact@v4
         with:
-          name: mpv-jnilibs-with-srt
-          path: app/src/main/jniLibs/
+          name: mpv-libs-with-srt
+          path: app/src/main/libs/
           if-no-files-found: error
           retention-days: 30

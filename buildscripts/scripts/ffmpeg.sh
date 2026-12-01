@@ -43,7 +43,7 @@ args=(
 	--enable-muxer=mov,matroska,mpegts
 	--enable-protocol=libsrt
 )
-../configure "${args[@]}"
+../configure "${args[@]}" || { tail -n 100 ffbuild/config.log; exit 1; }
 
 make -j$cores
 make DESTDIR="$prefix_dir" install
