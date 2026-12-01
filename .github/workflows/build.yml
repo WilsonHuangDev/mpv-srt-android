@@ -14,11 +14,6 @@ jobs:
           java-version: '17'
           distribution: temurin
 
-      - name: Normalize line endings & permissions
-        run: |
-          find buildscripts -name "*.sh" -exec dos2unix {} +
-          chmod +x buildscripts/*.sh buildscripts/include/*.sh buildscripts/scripts/*.sh
-
       - name: Export env vars
         run: buildscripts/include/ci.sh export >>$GITHUB_ENV
 
@@ -32,7 +27,14 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install autoconf pkgconf libtool ninja-build python3-pip gperf nasm dos2unix
-          sudo pip3 install meson
+          # 升级 meson：apt 的 1.3.2 太旧，fontconfig 2.18 要求 >= 1.11
+          python3 -m pip install --user meson
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Normalize line endings & permissions
+        run: |
+          find buildscripts -name "*.sh" -exec dos2unix {} +
+          chmod +x buildscripts/*.sh buildscripts/include/*.sh buildscripts/scripts/*.sh
 
       - name: Download or build deps
         run: |
