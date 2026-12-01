@@ -248,9 +248,9 @@
 
         <receiver android:name=".NotificationButtonReceiver" android:exported="false">
             <intent-filter>
-                <action android:name="is.xyz.mpv.PLAY_PAUSE" />
-                <action android:name="is.xyz.mpv.ACTION_PREV" />
-                <action android:name="is.xyz.mpv.ACTION_NEXT" />
+                <action android:name="com.wilsondev.mpv.srt.PLAY_PAUSE" />
+                <action android:name="com.wilsondev.mpv.srt.ACTION_PREV" />
+                <action android:name="com.wilsondev.mpv.srt.ACTION_NEXT" />
             </intent-filter>
         </receiver>
     </application>
