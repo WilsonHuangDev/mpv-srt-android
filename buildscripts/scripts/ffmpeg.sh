@@ -45,5 +45,9 @@ args=(
 )
 ../configure "${args[@]}" || { tail -n 100 ffbuild/config.log; exit 1; }
 
+# 自证：1 表示 libsrt 协议已启用，0 表示未启用
+echo "=== LIBSRT CONFIG ==="
+grep -E "CONFIG_LIBSRT" config.h || echo "WARN: no LIBSRT entry in config.h"
+
 make -j$cores
 make DESTDIR="$prefix_dir" install
