@@ -1110,7 +1110,7 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
             // mpv supports data URIs but needs data:// to pass it through correctly
             "data" -> "data://${data.schemeSpecificPart}"
             "http", "https", "rtmp", "rtmps", "rtp", "rtsp", "mms", "mmst", "mmsh",
-            "tcp", "udp", "lavf", "ftp"
+            "tcp", "udp", "lavf", "ftp", "srt"
             -> data.toString()
             else -> null
         }
