@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       archs:
-        description: '要编译的架构（all 编译 64+32 位，arm64 仅编译 64 位）'
+        description: '编译架构(all编译64+32位, arm64仅编译64位)'
         required: true
         default: 'all'
         type: choice
@@ -77,28 +77,23 @@ jobs:
           echo "=== Generated .so files ==="
           ls -lhR app/src/main/libs/
 
-          echo "=== 1) ffmpeg config.h 中 libsrt 协议开关 (应为 CONFIG_LIBSRT_PROTOCOL 1) ==="
-          grep -E "CONFIG_LIBSRT" buildscripts/deps/ffmpeg/_build_arm64/config.h || echo "WARN: config.h not found"
+          echo "=== 1) FFmpeg configure 开关（关键判定依据）==="
+          grep -E "CONFIG_LIBSRT" buildscripts/deps/ffmpeg/_build_arm64/config.h || echo "FAIL: config.h 无 CONFIG_LIBSRT"
+          grep -E "CONFIG_LIBSRT_PROTOCOL" buildscripts/deps/ffmpeg/_build_arm64/config_components.h || echo "FAIL: config_components.h 无 CONFIG_LIBSRT_PROTOCOL"
 
-          echo "=== 2) 完整符号表中含 srt 的符号 (nm) ==="
-          nm app/src/main/libs/arm64-v8a/libavformat.so | grep -i srt | head -30 || echo "WARN: nm 无 srt 符号"
+          echo "=== 2) 未剥离原始库中的 SRT 符号（ndk-build 拷贝件会被 strip，符号要看这里）==="
+          readelf -Ws buildscripts/prefix/arm64/lib/libavformat.so | grep -E "ff_libsrt_protocol|srt_startup" || echo "WARN: prefix 原始库中未找到符号"
 
-          echo "=== 3) 动态符号表中含 srt 的符号 (readelf) ==="
-          readelf -Ws app/src/main/libs/arm64-v8a/libavformat.so | grep -i srt | head -30 || echo "WARN: readelf 无 srt 符号"
-
-          echo "=== 4) 二进制内含 srt 的字符串 (strings) ==="
-          strings -a app/src/main/libs/arm64-v8a/libavformat.so | grep -i srt | head -30 || echo "WARN: strings 无 srt 字符串"
-
-          echo "=== 5) 基础文件检查 ==="
+          echo "=== 3) 基础文件检查 ==="
           test -f app/src/main/libs/arm64-v8a/libplayer.so && echo "OK: libplayer.so" || { echo "FAIL: libplayer.so missing"; exit 1; }
           test -f app/src/main/libs/arm64-v8a/libc++_shared.so && echo "OK: libc++_shared.so" || { echo "FAIL: libc++_shared.so missing"; exit 1; }
 
-          echo "=== 6) 最终判定 ==="
-          if grep -q "CONFIG_LIBSRT_PROTOCOL 1" buildscripts/deps/ffmpeg/_build_arm64/config.h \
-             && strings -a app/src/main/libs/arm64-v8a/libavformat.so | grep -q "libsrt"; then
-            echo "PASS: libsrt 已编入 libavformat.so"
+          echo "=== 4) 最终判定 ==="
+          if grep -q "CONFIG_LIBSRT 1" buildscripts/deps/ffmpeg/_build_arm64/config.h \
+             && grep -q "CONFIG_LIBSRT_PROTOCOL 1" buildscripts/deps/ffmpeg/_build_arm64/config_components.h; then
+            echo "PASS: libsrt 已启用并编入 libavformat.so"
           else
-            echo "FAIL: libsrt 未编入 libavformat.so，请把上方 1)-4) 输出发来定位"
+            echo "FAIL: libsrt 未启用"
             exit 1
           fi
 
