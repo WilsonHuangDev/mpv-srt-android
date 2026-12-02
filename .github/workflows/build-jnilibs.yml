@@ -4,18 +4,19 @@ on:
   workflow_dispatch:
     inputs:
       archs:
-        description: '编译架构(all编译64+32位, arm64仅编译64位)'
+        description: '编译架构(arm64 64位真机 / x86_64 64位真机+模拟器 / all 全部)'
         required: true
         default: 'all'
         type: choice
         options:
-          - all
           - arm64
+          - x86_64
+          - all
 
 jobs:
   build-so:
     runs-on: ubuntu-24.04
-    timeout-minutes: 90
+    timeout-minutes: 120
 
     steps:
       - name: Checkout repository
@@ -54,22 +55,28 @@ jobs:
         working-directory: buildscripts
         run: |
           ./buildall.sh --arch arm64 mpv
+          case "${{ inputs.archs }}" in
+            x86_64|all)
+              ./buildall.sh --arch x86_64 mpv
+              ;;
+          esac
           if [ "${{ inputs.archs }}" = "all" ]; then
             ./buildall.sh --arch armv7l mpv
+            ./buildall.sh --arch x86 mpv
           fi
 
       - name: Build JNI bridge (libplayer.so) & collect all .so into app/src/main/libs
         working-directory: buildscripts
         run: |
           . ./include/depinfo.sh
-          prefix64="$(realpath prefix/arm64)"
-          prefix32=""
-          if [ "${{ inputs.archs }}" = "all" ] && [ -f prefix/armv7l/lib/libmpv.so ]; then
-            prefix32="$(realpath prefix/armv7l)"
-          fi
+          export PREFIX64="$(realpath prefix/arm64)"
+          PREFIX32=""; PREFIX_X64=""; PREFIX_X86=""
+          [ -f prefix/armv7l/lib/libmpv.so ] && PREFIX32="$(realpath prefix/armv7l)"
+          [ -f prefix/x86_64/lib/libmpv.so ] && PREFIX_X64="$(realpath prefix/x86_64)"
+          [ -f prefix/x86/lib/libmpv.so ]   && PREFIX_X86="$(realpath prefix/x86)"
 
           # 调用仓库原生 ndk-build：自动编译 libplayer.so 并把 libmpv.so / libav*.so / libc++_shared.so 全部归集到 app/src/main/libs/
-          PREFIX64="$prefix64" PREFIX32="$prefix32" \
+          PREFIX32="$PREFIX32" PREFIX_X64="$PREFIX_X64" PREFIX_X86="$PREFIX_X86" \
             "$PWD/sdk/android-ndk-${v_ndk}/ndk-build" -C ../app/src/main -j$(nproc)
 
       - name: Verify libsrt & libplayer.so in output
@@ -87,6 +94,10 @@ jobs:
           echo "=== 3) 基础文件检查 ==="
           test -f app/src/main/libs/arm64-v8a/libplayer.so && echo "OK: libplayer.so" || { echo "FAIL: libplayer.so missing"; exit 1; }
           test -f app/src/main/libs/arm64-v8a/libc++_shared.so && echo "OK: libc++_shared.so" || { echo "FAIL: libc++_shared.so missing"; exit 1; }
+          if [ -d app/src/main/libs/x86_64 ]; then
+            test -f app/src/main/libs/x86_64/libplayer.so && echo "OK: x86_64 libplayer.so" || { echo "FAIL: x86_64 libplayer.so missing"; exit 1; }
+            test -f app/src/main/libs/x86_64/libc++_shared.so && echo "OK: x86_64 libc++_shared.so" || { echo "FAIL: x86_64 libc++_shared.so missing"; exit 1; }
+          fi
 
           echo "=== 4) 最终判定 ==="
           if grep -q "CONFIG_LIBSRT 1" buildscripts/deps/ffmpeg/_build_arm64/config.h \

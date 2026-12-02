@@ -1,6 +1,7 @@
 .gdb_history
 bin
 libs
+jniLibs/
 obj
 .gradle/
 .idea/
