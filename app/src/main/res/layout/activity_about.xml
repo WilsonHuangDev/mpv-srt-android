@@ -32,7 +32,7 @@
                 android:fontFamily="monospace"
                 android:padding="12dp"
                 android:textIsSelectable="true"
-                tools:text="Never gonna give mpv up" />
+                tools:text="Never gonna give mpvSRT up" />
 
         </HorizontalScrollView>
     </androidx.core.widget.NestedScrollView>

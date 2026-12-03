@@ -34,7 +34,7 @@ class AboutActivity : AppCompatActivity(), MPVLib.LogObserver {
             insets
         }
 
-        logs = "mpv-android ${BuildConfig.VERSION_NAME} / ${BuildConfig.VERSION_CODE} (${BuildConfig.BUILD_TYPE})\n" +
+        logs = "mpvSRT ${BuildConfig.VERSION_NAME} / ${BuildConfig.VERSION_CODE} (${BuildConfig.BUILD_TYPE})\n" +
                "libsrt version: 1.5.4 (Haivision Secure Reliable Transport)\n" +
                "libsrt crypto backend: mbedtls 3.6.8\n" +
                "srt:// protocol: enabled (libsrt linked into libavformat)\n"

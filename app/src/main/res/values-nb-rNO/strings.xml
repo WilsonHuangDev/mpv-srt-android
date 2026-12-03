@@ -6,7 +6,7 @@
 
 <resources>
     <!-- Simple strings. -->
-    <string name="mpv_activity">mpv</string>
+    <string name="mpv_activity">mpvSRT</string>
     <string name="title_activity_settings">Innstillinger</string>
     <string name="dialog_ok">OK</string>
     <string name="dialog_cancel">Avbryt</string>
@@ -57,7 +57,7 @@
     <string name="pref_version_info">Vare Versjonsinformasjon</string>
 
     <string name="pref_edit_mpv_conf">Endre Konfigurasjonsfilen</string>
-    <string name="pref_edit_mpv_conf_message">Du kan direkte redigere innstiller fil av mpv her.</string>
+    <string name="pref_edit_mpv_conf_message">Du kan direkte redigere innstiller fil av mpvSRT her.</string>
 
     <!-- Strings indirectly related to Settings -->
     <string name="scaler_param1">Parameter 1:</string>

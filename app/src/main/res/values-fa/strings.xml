@@ -3,8 +3,8 @@
      them to be changed based on the locale and options. -->
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <!-- Simple strings. -->
-    <string name="mpv_activity">ام‌پی‌وی</string>
-    <string name="label_share_intent">پخش در ام‌پی‌وی</string>
+    <string name="mpv_activity">ام‌پی‌وی SRT</string>
+    <string name="label_share_intent">پخش در ام‌پی‌وی SRT</string>
     <string name="title_activity_settings">تنظیمات</string>
     <string name="dialog_ok">قبول</string>
     <string name="dialog_cancel">لغو</string>
@@ -91,7 +91,7 @@
     <string name="pref_header_advanced">پیشرفته</string>
     <string name="pref_header_advanced_summary"></string>
 
-    <string name="pref_header_about_mpv">دربارهٔ ام‌پی‌وی</string>
+    <string name="pref_header_about_mpv">دربارهٔ ام‌پی‌وی SRT</string>
     <string name="pref_header_about_mpv_summary"></string>
 
     <string name="pref_default_file_manager_path_title">مسیر پیش‌گزیدهٔ مدیر پرونده</string>
@@ -112,10 +112,10 @@
     <string name="pref_background_play_summary">تصمیم اینکه چه موقع بازپخش باید به طور خودکار از پس‌زمینه ادامه یابد.</string>
 
     <string name="pref_save_position_title">ذخیرهٔ موقعیت هنگام خروج</string>
-    <string name="pref_save_position_summary">موقعیت پخش کنونی را در هنگام خروج ذخیره می‌کند. هنگامی که همان پرونده دوباره پخش شود، ام‌پی‌وی به موقعیت قبلی بازمی‌گردد.</string>
+    <string name="pref_save_position_summary">موقعیت پخش کنونی را در هنگام خروج ذخیره می‌کند. هنگامی که همان پرونده دوباره پخش شود، ام‌پی‌وی SRT به موقعیت قبلی بازمی‌گردد.</string>
 
     <string name="pref_auto_rotation_title">جهت‌گیری صفحه نمایش</string>
-    <string name="pref_auto_rotation_summary">تصمیم اینکه ام‌پی‌وی ویدیوها را در کدام جهت‌گیری افقی یا عمودی پخش کند.</string>
+    <string name="pref_auto_rotation_summary">تصمیم اینکه ام‌پی‌وی SRT ویدیوها را در کدام جهت‌گیری افقی یا عمودی پخش کند.</string>
 
     <string name="pref_display_media_title_title">نمایش عنوان رسانه (ویدیو‌ها)</string>
     <string name="pref_display_media_title_summary">عنوان یا نام پروندهٔ ویدیوها را در بالای کنترل‌ها نمایش می‌دهد. برای پرونده‌های صوتی همیشه ابرداده‌شان را نشان می‌دهد.</string>
@@ -175,10 +175,10 @@
     <string name="pref_version_info">اطلاعات نسخه</string>
 
     <string name="pref_edit_mpv_conf">ویرایش mpv.conf</string>
-    <string name="pref_edit_mpv_conf_message">شما می‌توانید پیکربندی ام‌پی‌وی را به صورت مستقیم اینجا انجام دهید.</string>
+    <string name="pref_edit_mpv_conf_message">شما می‌توانید پیکربندی ام‌پی‌وی SRT را به صورت مستقیم اینجا انجام دهید.</string>
 
     <string name="pref_edit_input_conf">ویرایش input.conf</string>
-    <string name="pref_edit_input_conf_message">شما می‌توانید پروندهٔ input.conf اینجا ویرایش کنید، این برای تلویزیون و صفحه‌کلید بسیار کاربردی است.\n\nمهم: ام‌پی‌وی-اندروید چندین کلید اصلی دارید که در این اینجا قابل بازتعریف نیستند، به عنوان مثال: «j» برای تعویض زیرنویس.</string>
+    <string name="pref_edit_input_conf_message">شما می‌توانید پروندهٔ input.conf اینجا ویرایش کنید، این برای تلویزیون و صفحه‌کلید بسیار کاربردی است.\n\nمهم: ام‌پی‌وی SRT چندین کلید اصلی دارید که در این اینجا قابل بازتعریف نیستند، به عنوان مثال: «j» برای تعویض زیرنویس.</string>
 
     <!-- Strings used in Settings dialog preferences -->
     <string name="scaler_filter">تابع پالایه</string>

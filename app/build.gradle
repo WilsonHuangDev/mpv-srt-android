@@ -12,7 +12,7 @@ android {
         targetSdk 36
 
         versionCode 49
-        versionName "2026-12-02-srt-release"
+        versionName "2026-12-04-release"
 
         vectorDrawables.useSupportLibrary = true
 

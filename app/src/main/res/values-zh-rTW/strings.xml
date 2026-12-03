@@ -3,8 +3,8 @@
      them to be changed based on the locale and options. -->
 <resources>
     <!-- Simple strings. -->
-    <string name="mpv_activity">mpv</string>
-    <string name="label_share_intent">使用 mpv 播放</string>
+    <string name="mpv_activity">mpvSRT</string>
+    <string name="label_share_intent">使用 mpvSRT 播放</string>
     <string name="title_activity_settings">設定</string>
     <string name="dialog_ok">確定</string>
     <string name="dialog_cancel">取消</string>
@@ -91,7 +91,7 @@
     <string name="pref_header_advanced">進階</string>
     <string name="pref_header_advanced_summary"></string>
 
-    <string name="pref_header_about_mpv">關於 mpv</string>
+    <string name="pref_header_about_mpv">關於 mpvSRT</string>
     <string name="pref_header_about_mpv_summary"></string>
 
     <string name="pref_default_file_manager_path_title">預設檔案管理員路徑</string>
@@ -112,16 +112,16 @@
     <string name="pref_background_play_summary">決定何時自動在背景繼續播放。</string>
 
     <string name="pref_save_position_title">結束時儲存播放位置</string>
-    <string name="pref_save_position_summary">結束時記住目前的播放位置。下次播放同一個檔案時，mpv 會跳到先前的位置。</string>
+    <string name="pref_save_position_summary">結束時記住目前的播放位置。下次播放同一個檔案時，mpvSRT 會跳到先前的位置。</string>
 
     <string name="pref_remember_brightness_title">記住螢幕亮度</string>
     <string name="pref_remember_brightness_summary">啟動播放器時還原先前設定的螢幕亮度。</string>
 
     <string name="pref_new_intent_replace_title">立即播放新檔案</string>
-    <string name="pref_new_intent_replace_summary">mpv 在背景執行時開啟新檔案，會取代目前的播放清單，而不是加到清單末端。</string>
+    <string name="pref_new_intent_replace_summary">mpvSRT 在背景執行時開啟新檔案，會取代目前的播放清單，而不是加到清單末端。</string>
 
     <string name="pref_auto_rotation_title">螢幕方向</string>
-    <string name="pref_auto_rotation_summary">決定 mpv 以橫向或直向播放影片。</string>
+    <string name="pref_auto_rotation_summary">決定 mpvSRT 以橫向或直向播放影片。</string>
 
     <string name="pref_display_media_title_title">顯示媒體標題（影片）</string>
     <string name="pref_display_media_title_summary">在控制列上方顯示影片的標題或檔名。音訊檔案一律會顯示其中繼資料。</string>
@@ -181,10 +181,10 @@
     <string name="pref_version_info">版本資訊</string>
 
     <string name="pref_edit_mpv_conf">編輯 mpv.conf</string>
-    <string name="pref_edit_mpv_conf_message">您可以在這裡直接編輯 mpv 的設定。</string>
+    <string name="pref_edit_mpv_conf_message">您可以在這裡直接編輯 mpvSRT 的設定。</string>
 
     <string name="pref_edit_input_conf">編輯 input.conf</string>
-    <string name="pref_edit_input_conf_message">您可以在這裡編輯 input.conf，主要適用於電視遙控器與鍵盤。\n\n重要：mpv-android 有一些寫死的按鍵無法在此重新定義，例如按「j」切換字幕。</string>
+    <string name="pref_edit_input_conf_message">您可以在這裡編輯 input.conf，主要適用於電視遙控器與鍵盤。\n\n重要：mpvSRT 有一些寫死的按鍵無法在此重新定義，例如按「j」切換字幕。</string>
 
     <!-- Strings used in Settings dialog preferences -->
     <string name="scaler_filter">濾鏡函式</string>

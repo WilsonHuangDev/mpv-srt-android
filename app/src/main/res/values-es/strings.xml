@@ -3,8 +3,8 @@
      them to be changed based on the locale and options. -->
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <!-- Simple strings. -->
-    <string name="mpv_activity">mpv</string>
-    <string name="label_share_intent">Reproducir en mpv</string>
+    <string name="mpv_activity">mpvSRT</string>
+    <string name="label_share_intent">Reproducir en mpvSRT</string>
     <string name="title_activity_settings">Ajustes</string>
     <string name="dialog_ok">Aceptar</string>
     <string name="dialog_cancel">Cancelar</string>
@@ -93,10 +93,10 @@
     <string name="pref_background_play_summary">Seleccione cuándo se debe reanudar automáticamente la reproducción en segundo plano</string>
 
     <string name="pref_save_position_title">Guardar posición al salir</string>
-    <string name="pref_save_position_summary">Recuerda la posición de reproducción actual al salir. Cuando el mismo archivo se reproduce de nuevo, mpv se desplazará a la posición anterior.</string>
+    <string name="pref_save_position_summary">Recuerda la posición de reproducción actual al salir. Cuando el mismo archivo se reproduce de nuevo, mpvSRT se desplazará a la posición anterior.</string>
 
     <string name="pref_auto_rotation_title">Orientación de pantalla</string>
-    <string name="pref_auto_rotation_summary">Decida en qué orientación mpv reproducirá vídeos horizontales o verticales</string>
+    <string name="pref_auto_rotation_summary">Decida en qué orientación mpvSRT reproducirá vídeos horizontales o verticales</string>
 
     <string name="pref_display_media_title_title">Mostrar título de multimedia (vídeos)</string>
     <string name="pref_display_media_title_summary">Muestra el título o el nombre de archivo de los vídeos encima de los controles. Los archivos de audio siempre mostrarán sus metadatos.</string>
@@ -150,10 +150,10 @@
     <string name="pref_version_info">Información de versión</string>
 
     <string name="pref_edit_mpv_conf">Editar mpv.conf</string>
-    <string name="pref_edit_mpv_conf_message">Puede editar directamente la configuración de mpv aquí.</string>
+    <string name="pref_edit_mpv_conf_message">Puede editar directamente la configuración de mpvSRT aquí.</string>
 
     <string name="pref_edit_input_conf">Editar input.conf</string>
-    <string name="pref_edit_input_conf_message">Puede editar input.conf aquí, esto es principalmente útil para controles remotos de TV y teclados.\n\nImportante: mpv-android tiene algunas teclas codificadas que no se pueden redefinir aquí, por ejemplo \'j\' para alternar los subtítulos.</string>
+    <string name="pref_edit_input_conf_message">Puede editar input.conf aquí, esto es principalmente útil para controles remotos de TV y teclados.\n\nImportante: mpvSRT tiene algunas teclas codificadas que no se pueden redefinir aquí, por ejemplo \'j\' para alternar los subtítulos.</string>
 
     <!-- Strings used in Settings dialog preferences -->
     <string name="scaler_param1">Parámetro 1</string>
