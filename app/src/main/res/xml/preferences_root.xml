@@ -2,32 +2,32 @@
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <Preference
-        app:fragment="com.wilsondev.mpv.srt.preferences.PreferenceActivity$GeneralPreference"
+        app:fragment="com.wilsondev.mpvsrt.preferences.PreferenceActivity$GeneralPreference"
         app:icon="@drawable/round_palette_24"
         app:summary="@string/pref_header_general_summary"
         app:title="@string/pref_header_general" />
     <Preference
-        app:fragment="com.wilsondev.mpv.srt.preferences.PreferenceActivity$VideoPreference"
+        app:fragment="com.wilsondev.mpvsrt.preferences.PreferenceActivity$VideoPreference"
         app:icon="@drawable/round_play_arrow_24"
         app:summary="@string/pref_header_video_summary"
         app:title="@string/pref_header_video" />
     <Preference
-        app:fragment="com.wilsondev.mpv.srt.preferences.PreferenceActivity$UIPreference"
+        app:fragment="com.wilsondev.mpvsrt.preferences.PreferenceActivity$UIPreference"
         app:icon="@drawable/round_video_settings_24"
         app:summary="@string/pref_header_ui_summary"
         app:title="@string/pref_header_ui" />
     <Preference
-        app:fragment="com.wilsondev.mpv.srt.preferences.PreferenceActivity$GesturePreference"
+        app:fragment="com.wilsondev.mpvsrt.preferences.PreferenceActivity$GesturePreference"
         app:icon="@drawable/round_gesture_24"
         app:summary="@string/pref_header_gestures_summary"
         app:title="@string/pref_header_gestures" />
     <Preference
-        app:fragment="com.wilsondev.mpv.srt.preferences.PreferenceActivity$DeveloperPreference"
+        app:fragment="com.wilsondev.mpvsrt.preferences.PreferenceActivity$DeveloperPreference"
         app:icon="@drawable/round_code_24"
         app:summary="@string/pref_header_developer_summary"
         app:title="@string/pref_header_developer" />
     <Preference
-        app:fragment="com.wilsondev.mpv.srt.preferences.PreferenceActivity$AdvancePreference"
+        app:fragment="com.wilsondev.mpvsrt.preferences.PreferenceActivity$AdvancePreference"
         app:icon="@drawable/round_settings_24"
         app:summary="@string/pref_header_advanced_summary"
         app:title="@string/pref_header_advanced" />
@@ -37,8 +37,8 @@
         app:summary="@string/pref_header_about_mpv_summary"
         app:title="@string/pref_header_about_mpv">
         <intent
-            android:targetClass="com.wilsondev.mpv.srt.preferences.AboutActivity"
-            android:targetPackage="com.wilsondev.mpv.srt" />
+            android:targetClass="com.wilsondev.mpvsrt.preferences.AboutActivity"
+            android:targetPackage="com.wilsondev.mpvsrt" />
     </Preference>
 
 </PreferenceScreen>

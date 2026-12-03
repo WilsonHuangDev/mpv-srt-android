@@ -19,16 +19,16 @@ mpv-android is a video player for Android based on [libmpv](https://github.com/m
 mpv-android is **not** a library/module (AAR) you can import into your app.
 
 If you'd like to use libmpv in your app you can use our code as inspiration.
-The important parts are [`MPVLib`](app/src/main/java/com/wilsondev/mpv/srt/MPVLib.kt), [`BaseMPVView`](app/src/main/java/com/wilsondev/mpv/srt/BaseMPVView.kt) and the [native code](app/src/main/jni/).
+The important parts are [`MPVLib`](app/src/main/java/com/wilsondev/mpvsrt/MPVLib.kt), [`BaseMPVView`](app/src/main/java/com/wilsondev/mpvsrt/BaseMPVView.kt) and the [native code](app/src/main/jni/).
 Native code is built by [these scripts](buildscripts/).
 
 ## Downloads
 
 You can download mpv-android from the [Releases section](https://github.com/mpv-android/mpv-android/releases) or
 
-[<img src="https://play.google.com/intl/en_us/badges/images/generic/en-play-badge.png" alt="Get it on Google Play" height="80">](https://play.google.com/store/apps/details?id=com.wilsondev.mpv.srt)
+[<img src="https://play.google.com/intl/en_us/badges/images/generic/en-play-badge.png" alt="Get it on Google Play" height="80">](https://play.google.com/store/apps/details?id=com.wilsondev.mpvsrt)
 
-[<img src="https://fdroid.gitlab.io/artwork/badge/get-it-on.png" alt="Get it on F-Droid" height="80">](https://f-droid.org/packages/com.wilsondev.mpv.srt)
+[<img src="https://fdroid.gitlab.io/artwork/badge/get-it-on.png" alt="Get it on F-Droid" height="80">](https://f-droid.org/packages/com.wilsondev.mpvsrt)
 
 **Note**: Android TV is supported, but only available on F-Droid or by installing the APK manually.
 
